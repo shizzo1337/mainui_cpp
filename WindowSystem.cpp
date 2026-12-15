@@ -255,7 +255,9 @@ void CWindowStack::Add( CMenuBaseWindow *menu )
 	{
 		uiStatic.firstDraw = true;
 
-		EngFuncs::KEY_SetDest( KEY_MENU );
+		// Keep console text input active when opening an additional menu window.
+		if( !EngFuncs::IsConsoleActive() )
+			EngFuncs::KEY_SetDest( KEY_MENU );
 	}
 }
 
