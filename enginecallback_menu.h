@@ -334,6 +334,11 @@ public:
 		engfuncs.pfnSetKeyDest( dest );
 	}
 
+	static inline bool IsConsoleActive( void )
+	{
+		return engfuncs.pfnIsConsoleActive && engfuncs.pfnIsConsoleActive();
+	}
+
 	static inline const char *KeynumToString( int keynum )
 	{
 		return engfuncs.pfnKeynumToString( keynum );
